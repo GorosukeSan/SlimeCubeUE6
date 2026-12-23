@@ -1,0 +1,15 @@
+{
+  "FileVersion": 3, "Version": 1, "VersionName": "0.1.0", "FriendlyName": "SlimeCube",
+  "Description": "Slime Cube Demo: the game itself, written in Verse on Scene Graph.",
+  "Category": "Verse",
+  "VersePath": "/SlimeCubeUE6.com/SlimeCube", "VerseScope": "PublicUser",
+  "CanContainContent": true, "CanContainVerse": true,
+  "EnableVerseAssetReflection": true, "EnableSceneGraph": true,
+  "EnabledByDefault": false,
+  "Plugins": [
+    { "Name": "Verse", "Enabled": true }, { "Name": "VersePrint", "Enabled": true },
+    { "Name": "Solaris", "Enabled": true }, { "Name": "EntityFramework", "Enabled": true },
+    { "Name": "VerseTags", "Enabled": true },
+    { "Name": "SlimeCubeGlue", "Enabled": true }
+  ]
+}

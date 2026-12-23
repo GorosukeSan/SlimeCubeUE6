@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "",
+  "Category": "",
+  "Description": "Slime Cube Demo for Unreal Engine 6 (Verse Scene Graph game with a small C++ glue plugin)",
+  "Modules": [ { "Name": "SlimeCubeUE6", "Type": "Runtime", "LoadingPhase": "Default" } ],
+  "Plugins": [
+    { "Name": "ModelContextProtocol", "Enabled": true },
+    { "Name": "ToolsetRegistry", "Enabled": true },
+    { "Name": "EditorToolset", "Enabled": true },
+    { "Name": "PythonScriptPlugin", "Enabled": true },
+    { "Name": "Solaris", "Enabled": true },
+    { "Name": "Verse", "Enabled": true },
+    { "Name": "VerseEngine", "Enabled": true },
+    { "Name": "VerseTags", "Enabled": true },
+    { "Name": "EntityFramework", "Enabled": true },
+    { "Name": "MVVMToolset", "Enabled": true },
+    { "Name": "InputToolset", "Enabled": true },
+    { "Name": "PlayCheck", "Enabled": true },
+    { "Name": "SlimeCubeGlue", "Enabled": true },
+    { "Name": "SlimeCube", "Enabled": true }
+  ]
+}

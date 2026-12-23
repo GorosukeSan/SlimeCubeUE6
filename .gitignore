@@ -1,0 +1,19 @@
+# Per-user and generated folders
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.code-workspace
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+build*.out
