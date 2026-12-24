@@ -18,7 +18,8 @@ fort_playspace<public> := class<unique>:
 
     # Every agent taking part (UE6: the players)
     GetParticipants<public>()<transacts>:[]agent =
-        for (P : Known) { P }
+        for (P : Known):
+            P
 
     # Fires with a player who joined
     PlayerAddedEvent<public>()<transacts>:listenable(player) = PlayerAddedEventInternal
@@ -27,9 +28,12 @@ fort_playspace<public> := class<unique>:
     PlayerRemovedEvent<public>()<transacts>:listenable(player) = PlayerRemovedEventInternal
 
     Compare<internal>():void =
-        Now := for (P : GetEnginePlayers(), P.IsActive[]) { P }
-        Gone := for (P : Known, not Now.Find[P]) { P }
-        Came := for (P : Now, not Known.Find[P]) { P }
+        Now := for (P : GetEnginePlayers(), P.IsActive[]):
+            P
+        Gone := for (P : Known, not Now.Find[P]):
+            P
+        Came := for (P : Now, not Known.Find[P]):
+            P
         set Known = Now
         for (P : Gone):
             PlayerRemovedEventInternal.Signal(P)

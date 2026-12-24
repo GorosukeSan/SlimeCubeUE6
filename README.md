@@ -18,8 +18,9 @@ Work in progress on a development branch of the engine: expect to fix things whe
 | Path | What |
 |---|---|
 | `Plugins/SlimeCube` | The game: Verse code, levels, prefabs and assets |
-| `Plugins/SlimeCube/Content/VerseCode/Library` | Shared Scene Graph components |
-| `Plugins/SlimeCube/Content/VerseCode/Imp` | This game's implementation, split into Systems |
+| `Plugins/SlimeCube/Content/VerseCode/Library` | The foundation (players, signals, conditions, widgets ...) |
+| `Plugins/SlimeCube/Content/VerseCode/Package` | Features chosen one by one (characters, movers, pickups ...); they never refer to each other |
+| `Plugins/SlimeCube/Content/VerseCode/Impl` | This game, split into Systems, and the wiring between packages |
 | `Plugins/SlimeCube/Content/VerseCode/UE6Shim` | Stand-ins with UEFN's names for what UE6 does not have (players, input, UI, playspace), so the shared code stays the same |
 | `Plugins/SlimeCube/Content/VerseCode/UE6Play` | UE6 only: starts the stand-ins and the follow camera |
 | `Plugins/SlimeCube/Content/Maps/L_Play` | The play level (opens at editor start) |

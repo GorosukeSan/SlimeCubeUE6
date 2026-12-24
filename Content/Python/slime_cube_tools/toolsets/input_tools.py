@@ -10,7 +10,6 @@ Positions are 0..1 across the game viewport (0,0 top left). Keys are Unreal key 
 Enter, LeftShift, Gamepad_FaceButton_Bottom (A / Cross), Gamepad_FaceButton_Right, Gamepad_DPad_Up, Gamepad_Special_Right ...
 A play session must be running (PlayCheck StartSession, or SlimeCubeTools run_script).
 """
-import json
 
 import unreal
 

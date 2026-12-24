@@ -8,7 +8,7 @@ import traceback
 
 import unreal
 
-from slime_cube_tools import level_editor as le
+from slime_cube_tools import level_editor as le, scene_graph
 
 
 def _lib():
@@ -21,14 +21,14 @@ _ARGS = {}
 def _selected():
     """Block names the panel's viewport has selected (else the selection of the map's prefab editor)."""
     if _ARGS.get("names"):
-        names = [e.get_name() for e in le._children(le._map_root())]
+        names = [e.get_name() for e in scene_graph.children_of(le.map_root())]
         out = [n for n in _ARGS["names"] if n in names]
         if out:
             return out
         raise le.LevelEditorError("the selected blocks are gone; select again")
-    prefab = le._map_prefab()
+    prefab = le.map_prefab()
     picked = [str(n) for n in _lib().get_selected_prefab_entity_names(prefab)]
-    names = [e.get_name() for e in le._children(le._map_root())]
+    names = [e.get_name() for e in scene_graph.children_of(le.map_root())]
     out = []
     for p in picked:
         for n in names:
@@ -41,7 +41,7 @@ def _selected():
 
 
 def _after_edit(select=None):
-    prefab = le._map_prefab()
+    prefab = le.map_prefab()
     unreal.get_editor_subsystem(unreal.SceneGraphEditorSubsystem).apply_prefab_edits(prefab)
     _lib().refresh_prefab_editor(prefab)
 
@@ -129,7 +129,7 @@ def _with_view(out):
     """Every answer carries what the panel's view needs: the blocks and the map prefab's class."""
     if le.S.map_id and isinstance(out, dict) and "error" not in out:
         out["blocks"] = le.blocks()
-        out["map_class"] = le._sg().get_prefab(le._map_prefab()).get_editor_property("generated_class").get_path_name()
+        out["map_class"] = scene_graph.subsystem().get_prefab(le.map_prefab()).get_editor_property("generated_class").get_path_name()
     return out
 
 

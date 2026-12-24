@@ -12,7 +12,7 @@ import time
 
 import unreal
 
-from slime_cube_tools import level_editor as le
+from slime_cube_tools import level_editor as le, scene_graph, map_thumbnails
 
 SPAWN_AT = unreal.Vector(-200000.0, -200000.0, 50000.0)   # far from the courses, the lobby and the result stage
 SETTLE_SECONDS = 1.2        # time for the map's Verse components to start and color the blocks
@@ -110,10 +110,10 @@ def enqueue(*map_ids):
         for m in map_ids:
             if not m or any(q[0] == m for q in _queue):
                 continue
-            prefab = le._prefab(le.MAP_FOLDER, le.MAP_PREFIX, m)
+            prefab = scene_graph.load_prefab(le.MAP_FOLDER, le.MAP_PREFIX, m)
             cls = sg.get_prefab(prefab).get_editor_property("generated_class")
-            lo, hi = le._map_bounds(prefab)
-            _queue.append((m, cls, lo, hi, le._accent(m)))
+            lo, hi = map_thumbnails._map_bounds(prefab)
+            _queue.append((m, cls, lo, hi, map_thumbnails._accent(m)))
     else:
         raise RuntimeError("stop the play session first (the map data is read in the editor)")
     _start_ticking()

@@ -7,7 +7,7 @@ import json
 import unreal
 
 import toolset_registry
-from slime_cube_tools import level_editor as le
+from slime_cube_tools import level_editor as le, level_kinds
 
 
 def _ok(value) -> str:
@@ -150,4 +150,4 @@ class LevelEditorTools(unreal.ToolsetDefinition):
         Returns:
             JSON: what was copied.
         """
-        return _ok(le.register_kind(block_name, kind))
+        return _ok(level_kinds.register_kind(block_name, kind))

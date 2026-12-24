@@ -1,9 +1,9 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
-using { ActivationSystem }
-using { SceneGraphSystem }
-using { MovementSystem.TooltipKit }
+using { Library.ActivationSystem }
+using { Library.SceneGraphSystem }
+using { Library.MovementSystem.TooltipKit }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim }
 using { /Verse.org/Assets }
 

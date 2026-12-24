@@ -2,6 +2,11 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.3.0
+- The Verse code is in three layers, as in the UEFN edition v0.3.0: `Library`, `Package` and `Impl`. Prefabs and levels use the classes in their new places.
+- The level editor's panel and its Python are split into one file per job.
+- A landing always reports its speed; the second path point of a ghost in m08 is in the right place.
+
 ## v0.2.0
 - Builds and runs with engine commit `3e469b1` (2026-12-18): Slate positions are `FVector2f`, show flags are set through the struct that owns them (`AsMutable<FEditorShowFlags>()`), and a texture's source data is reached through `FTextureBuildData`. Engine versions from before late November 2026 no longer build this project.
 - The time of day is played by the engine's Day Sequence plugin instead of our own blending. Day, dusk and dark look the same as before.

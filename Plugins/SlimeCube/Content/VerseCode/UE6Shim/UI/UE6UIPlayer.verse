@@ -39,7 +39,8 @@ player_ui<public> := class<final><unique><internal>:
 
     # Removes Widget from this player_ui.
     RemoveWidget<public>(Widget:widget)<transacts>:void =
-        Kept := for (R : Roots, R.Widget <> Widget) { R }
+        Kept := for (R : Roots, R.Widget <> Widget):
+            R
         if (Kept.Length <> Roots.Length):
             set RemovedIds += array{Widget.UiId()}
             set Roots = Kept
@@ -89,7 +90,8 @@ player_ui<public> := class<final><unique><internal>:
             set FocusId = 0
 
     FindWidget<private>(Id:int)<transacts><decides>:widget =
-        Found := for (R : Roots, W := R.Index[Id]) { W }
+        Found := for (R : Roots, W := R.Index[Id]):
+            W
         Found[0]
 
 # Returns the player_ui of Player (made on first use). Fails for a player who has left.

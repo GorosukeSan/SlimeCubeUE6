@@ -104,7 +104,8 @@ var ShimCharacters<internal>:weak_map(session, [agent]fort_character) = map{}
 EnsureShimCharacters<internal>(Root:entity):void =
     Session := GetSession()
     Current:[agent]fort_character = if (M := ShimCharacters[Session]) then M else map{}
-    Missing := for (P : GetEnginePlayers(), P.IsActive[], not Current[P]) { P }
+    Missing := for (P : GetEnginePlayers(), P.IsActive[], not Current[P]):
+        P
     if (Missing.Length > 0):
         var Next:[agent]fort_character = Current
         for (P : Missing):

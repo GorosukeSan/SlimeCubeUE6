@@ -1,8 +1,8 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/UI }
-using { PlayerSystem }
-using { SceneGraphSystem }
+using { Library.PlayerSystem }
+using { Library.SceneGraphSystem }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim/UI }
 using { /Verse.org/Assets }
 

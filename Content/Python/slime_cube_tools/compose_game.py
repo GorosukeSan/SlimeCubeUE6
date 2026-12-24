@@ -12,7 +12,7 @@ import os
 
 import unreal
 
-from slime_cube_tools import level_editor as le
+from slime_cube_tools import scene_graph
 
 LEVEL = "/SlimeCube/Maps/L_Play"
 UEFN_ROOT = "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/"
@@ -39,13 +39,13 @@ COPY_FIELDS = {"Game", "Lobby", "Loadout", "Map3D"}
 UE6_VALUES = {
     "Game": {
         # load the saved records 0.1 s after a player joins (1 s let the map select open before them, showing "No Record")
-        "/SlimeCube/_Verse.VerseCode-Imp-SaveSystem-save_record_sync_component": {"checkSeconds": 0.1},
+        "/SlimeCube/_Verse.VerseCode-Impl-SaveSystem-save_record_sync_component": {"checkSeconds": 0.1},
     },
 }
 BOOT_COMPONENT ="/SlimeCube/_Verse.VerseCode-UE6Play-ue6_boot_component"
 # top-level entities that are only an entity with one component (name -> component class)
 PLAIN_ROOTS = {
-    "Lighting": "/SlimeCube/_Verse.VerseCode-Imp-LightingSystem-lighting_component",
+    "Lighting": "/SlimeCube/_Verse.VerseCode-Impl-LightingSystem-lighting_component",
 }
 
 
@@ -79,7 +79,7 @@ def _top_level():
 
 
 def _component(entity, class_path):
-    for c in le._components(entity):
+    for c in scene_graph.components_of(entity):
         if c.get_class().get_path_name() == class_path:
             return c
     cls = unreal.load_object(None, class_path)
@@ -92,10 +92,10 @@ def _set(component, values, failed):
     values = {k: v for k, v in values.items() if v is not None}
     if not values:
         return
-    if le._tool().call_method("SetProperties", (component, json.dumps(values))):
+    if scene_graph.object_tools().call_method("SetProperties", (component, json.dumps(values))):
         return
     for k, v in values.items():
-        if not le._tool().call_method("SetProperties", (component, json.dumps({k: v}))):
+        if not scene_graph.object_tools().call_method("SetProperties", (component, json.dumps({k: v}))):
             failed.append("%s.%s" % (component.get_class().get_name().split("-")[-1], k))
 
 

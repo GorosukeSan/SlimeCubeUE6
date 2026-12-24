@@ -6,10 +6,10 @@ using { /SlimeCubeUE6.com/SlimeCube/VersePrefab/Game }
 using { /SlimeCubeUE6.com/SlimeCube/VersePrefab/Map }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim }
 using { Library.PlayerSystem }
-using { Library.LoadoutSystem }
-using { Library.CharacterSystem }
-using { Imp.CoreSystem }
-using { Imp.CourseSystem }
+using { Package.LoadoutSystem }
+using { Package.CharacterSystem }
+using { Impl.CoreSystem }
+using { Impl.CourseSystem }
 
 # UE6 only. A small game root that plays one map of the UEFN edition with the UEFN edition's own prefabs, while the
 # UEFN game flow (lobby, map select, HUD, results: flow_game_component and the UI behind it) is not ported yet.
@@ -60,8 +60,10 @@ ue6_play_component<public> := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         Sleep(0.0)
         if (M := Map?):
-            Starts := for (S : M.FindDescendantComponents(course_start_component)) { S }
-            Crystals := for (C : M.FindDescendantComponents(course_crystal_component)) { C }
+            Starts := for (S : M.FindDescendantComponents(course_start_component)):
+                S
+            Crystals := for (C : M.FindDescendantComponents(course_crystal_component)):
+                C
             Print("SC|play|starts={Starts.Length} crystals={Crystals.Length}")
             for (Crystal : Crystals):
                 Crystal.TouchedEvent.Subscribe(OnCrystal)
@@ -116,5 +118,6 @@ ue6_play_component<public> := class<final_super>(component):
 
     FindStart<private>()<decides><transacts>:course_start_component =
         M := Map?
-        Starts := for (S : M.FindDescendantComponents(course_start_component)) { S }
+        Starts := for (S : M.FindDescendantComponents(course_start_component)):
+            S
         Starts[0]

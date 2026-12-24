@@ -11,7 +11,7 @@ Render:  from slime_cube_tools import promo_models; promo_models.render(r"<folde
 """
 import unreal
 
-from slime_cube_tools import level_editor as le
+from slime_cube_tools import scene_graph
 
 FOLDER = "/SlimeCube/Promo"
 BOX_FROM = "/SlimeCube/LevelKinds/PF_Kind_solid"     # a prefab with an SM_Box on its root (for the component class)
@@ -124,7 +124,7 @@ def _material(kind):
 
 
 def _box_class():
-    for c in le._components(le._root(unreal.load_asset(BOX_FROM))):
+    for c in scene_graph.components_of(scene_graph.root_of(unreal.load_asset(BOX_FROM))):
         if c.get_class().get_name().endswith("SM_Box"):
             return c.get_class()
     raise RuntimeError("no SM_Box on %s" % BOX_FROM)
@@ -135,10 +135,10 @@ def _prefab(kind, mat):
     path = "%s/%s" % (FOLDER, name)
     if unreal.EditorAssetLibrary.does_asset_exist(path):
         unreal.EditorAssetLibrary.delete_asset(path)
-    sg = le._sg()
+    sg = scene_graph.subsystem()
     prefab = sg.create_prefab(FOLDER, name, None).get_editor_property("prefab")
-    box = sg.add_component(le._root(prefab), _box_class()).get_editor_property("component")
-    le._set(box, {"boxMat": {"refPath": mat.get_path_name()}, "collidable": False})
+    box = sg.add_component(scene_graph.root_of(prefab), _box_class()).get_editor_property("component")
+    scene_graph.set_values(box, {"boxMat": {"refPath": mat.get_path_name()}, "collidable": False})
     sg.apply_prefab_edits(prefab)
     unreal.EditorAssetLibrary.save_loaded_asset(prefab, False)
     return path

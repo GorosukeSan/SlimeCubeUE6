@@ -3,15 +3,14 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 using { /SlimeCubeUE6.com/SlimeCubeGlue }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim }
-using { Library.CharacterSystem }
-using { Library.CharacterSystem.MoveKit }
+using { Package.CharacterSystem }
 using { Library.MovementSystem }
-using { Imp.CourseSystem }
-using { Imp.MapSelectSystem }
+using { Impl.CourseSystem }
+using { Impl.MapSelectSystem }
 using { Library.PlayerSystem }
-using { Imp.LightingSystem }
-using { Imp.GimmickSystem }
-using { Imp.GimmickSystem.CameraExperimentalKit }
+using { Impl.LightingSystem }
+using { Impl.GimmickSystem }
+using { Impl.GimmickSystem.CameraExperimentalKit }
 
 # UE6 only. Starts what UEFN gives for free, so the UEFN edition's game (Game / Lobby / Result / Loadout / Course_Map_<id>
 # placed in the level, run by flow_game_component) plays unchanged:
@@ -122,9 +121,12 @@ ue6_boot_component<public> := class<final_super>(component):
             for (P : Space.GetPlayers()):
                 if (Motor := Entity.FindCharacterMotorFor[P]):
                     if (Map := Entity.FindCourseMapOf[P]):
-                        Zones := for (Zone : Map.Entity.FindDescendantComponents(gimmick_gravity_zone_component)) { Zone }
-                        Cameras := for (Camera : Map.Entity.FindDescendantComponents(gimmick_gravity_camera_component)) { Camera }
-                        Turning := for (Zone : Zones, Zone.AffectsCamera?) { Zone }
+                        Zones := for (Zone : Map.Entity.FindDescendantComponents(gimmick_gravity_zone_component)):
+                            Zone
+                        Cameras := for (Camera : Map.Entity.FindDescendantComponents(gimmick_gravity_camera_component)):
+                            Camera
+                        Turning := for (Zone : Zones, Zone.AffectsCamera?):
+                            Zone
                         Print("SC|boot|gravity zones {Zones.Length}, turning the camera {Turning.Length}, camera parts {Cameras.Length}")
                         if (Zone := Turning[0]):
                             At := Zone.Entity.GetGlobalTransform().Translation

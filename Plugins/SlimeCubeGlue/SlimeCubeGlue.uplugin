@@ -1,5 +1,5 @@
 {
-  "FileVersion": 3, "Version": 1, "VersionName": "0.2.0", "FriendlyName": "SlimeCubeGlue",
+  "FileVersion": 3, "Version": 1, "VersionName": "0.3.0", "FriendlyName": "SlimeCubeGlue",
   "Description": "Slime Cube Demo: C++ glue for Verse (Print handler, Enhanced Input values, camera rig, HUD view model, Verse UI stand-in) and the level editor panel (SlimeCubeEditor).",
   "Category": "Verse",
   "VersePath": "/SlimeCubeUE6.com/SlimeCubeGlue", "VerseScope": "InternalUser",

@@ -9,7 +9,7 @@ class APlayerController;
 /**
  * The game's save data in UE6: what the UEFN edition keeps in its persistable save_data (weak_map(player, ...)),
  * kept here as a USaveGame in a slot per local player (Saved/SaveGames/SlimeCube_<n>.sav). The Verse side
- * (VerseCode/Imp/SaveSystem/SaveData.verse) reads and writes it through the glue's Save* natives, with the same
+ * (VerseCode/Impl/SaveSystem/SaveData.verse) reads and writes it through the glue's Save* natives, with the same
  * functions as the UEFN edition. Every change is written at once.
  */
 UCLASS()
