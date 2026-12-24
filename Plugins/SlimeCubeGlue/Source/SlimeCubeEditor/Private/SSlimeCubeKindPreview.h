@@ -10,6 +10,7 @@
 #include "SceneGraphUtil.h"
 #include "SceneManagement.h"
 #include "SEditorViewport.h"
+#include "ShowFlags/EditorShowFlags.h"
 
 class FSlimeCubeKindPreviewClient : public FEditorViewportClient
 {
@@ -22,7 +23,7 @@ public:
 		: FEditorViewportClient(nullptr, Scene, Widget)
 	{
 		SetRealtime(false);
-		EngineShowFlags.SetGrid(false);
+		EngineShowFlags.AsMutable<FEditorShowFlags>().SetGrid(false);
 	}
 
 	virtual void Draw(const FSceneView* View, FPrimitiveDrawInterface* PDI) override

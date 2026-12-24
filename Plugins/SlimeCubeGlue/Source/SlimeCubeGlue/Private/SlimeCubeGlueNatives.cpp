@@ -159,6 +159,26 @@ namespace verse::SlimeCubeGlue
 		return 1;
 	}
 
+	int64 SetCameraFeel(TNonNullPtr<verse::player> Player, double Forward, double Left, double Up, double RollDegrees)
+	{
+		APlayerController* PC = Player->GetPlayerController();
+		ASlimeCubeCameraPawn* Rig = PC ? Cast<ASlimeCubeCameraPawn>(PC->GetPawn()) : nullptr;
+		if (!Rig) { return 0; }
+		Rig->SetFeel(FVector(Forward, -Left, Up), float(RollDegrees));
+		return 1;
+	}
+
+	int64 SetViewDirection(TNonNullPtr<verse::player> Player, double Forward, double Left, double Up)
+	{
+		APlayerController* PC = Player->GetPlayerController();
+		const FVector Direction(Forward, -Left, Up);
+		if (!PC || Direction.IsNearlyZero()) { return 0; }
+		FRotator Rotation = Direction.Rotation();
+		Rotation.Roll = 0.0;
+		PC->SetControlRotation(Rotation);
+		return 1;
+	}
+
 	TArray<TNonNullPtr<verse::player>> GetEnginePlayers()
 	{
 		TArray<TNonNullPtr<verse::player>> Out;

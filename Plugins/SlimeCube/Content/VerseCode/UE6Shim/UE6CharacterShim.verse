@@ -1,14 +1,13 @@
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /SlimeCubeUE6.com/SlimeCubeGlue }
 
 # UE6 stand-in for UEFN's /Fortnite.com/Characters (fort_character and GetFortCharacter).
 # UE6 has no Fortnite character. The shared code only uses it as "where the player is in the world" and "where the
 # player looks" (the game's real body is the custom character, an entity moved by character_motor_component). So each
 # player gets a plain anchor entity under the root given to StartUE6Shim, placed at the level's PlayerStart, and the
-# view comes from the player's camera through the C++ glue.
+# view comes from the player's camera through the C++ glue. Positions and rotations are /Verse.org/SpatialMath values.
 # Not simulated: velocity is only remembered, stasis / hide only set flags, the Jumped / Crouched / Sprinted /
 # Eliminated events never fire, and IsOnGround always succeeds (the anchor stands still).
 
@@ -28,7 +27,7 @@ fort_character<public> := class<unique>:
     Agent<public>:agent
     # The anchor entity that stands for the character in the world
     Body<public>:entity
-    var<private> Velocity:(/Verse.org/SpatialMath:)vector3 = (/Verse.org/SpatialMath:)vector3{}
+    var<private> Velocity:vector3 = vector3{}
     var<private> Hidden:logic = false
     var<private> InStasis:logic = false
     JumpedEventInternal<private>:event(fort_character) = event(fort_character){}
@@ -42,16 +41,16 @@ fort_character<public> := class<unique>:
     SprintedEvent<public>():listenable(tuple(fort_character, logic)) = SprintedEventInternal
 
     # Where the player's camera looks
-    GetViewRotation<public>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)rotation =
-        (/UnrealEngine.com/Temporary/SpatialMath:)FromRotation(ViewTransform().Rotation)
+    GetViewRotation<public>()<transacts>:rotation =
+        ViewTransform().Rotation
 
     # Where the player's camera is
-    GetViewLocation<public>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 =
-        (/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(ViewTransform().Translation)
+    GetViewLocation<public>()<transacts>:vector3 =
+        ViewTransform().Translation
 
     # The anchor's transform (UEFN: positional.GetTransform)
-    GetTransform<public>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)transform =
-        (/UnrealEngine.com/Temporary/SpatialMath:)FromTransform(Body.GetGlobalTransform())
+    GetTransform<public>()<transacts>:transform =
+        Body.GetGlobalTransform()
 
     IsActive<public>()<transacts><decides>:void =
         player[Agent].IsActive[]
@@ -78,19 +77,18 @@ fort_character<public> := class<unique>:
         set Hidden = true
 
     # Moves the anchor
-    TeleportTo<public>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void =
-        NewPosition := (/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(Position)
-        NewRotation := (/UnrealEngine.com/Temporary/SpatialMath:)FromRotation(Rotation)
-        Body.SetGlobalTransform((/Verse.org/SpatialMath:)transform{Translation := NewPosition, Rotation := NewRotation})
+    TeleportTo<public>(Position:vector3, Rotation:rotation)<transacts><decides>:void =
+        NewTransform := transform{Translation := Position, Rotation := Rotation}
+        Body.SetGlobalTransform(NewTransform)
 
     GetEntity<public>()<transacts><decides>:entity = Body
 
-    GetLinearVelocity<public>()<reads>:(/Verse.org/SpatialMath:)vector3 = Velocity
+    GetLinearVelocity<public>()<reads>:vector3 = Velocity
 
-    SetLinearVelocity<public>(LinearVelocity:(/Verse.org/SpatialMath:)vector3):void =
+    SetLinearVelocity<public>(LinearVelocity:vector3):void =
         set Velocity = LinearVelocity
 
-    ViewTransform<private>()<transacts>:(/Verse.org/SpatialMath:)transform =
+    ViewTransform<private>()<transacts>:transform =
         if (P := player[Agent]) then GetViewTransform(P) else Body.GetGlobalTransform()
 
 # The character of InAgent. Fails for an agent that is not an active player, and until the shim made the character
@@ -113,6 +111,6 @@ EnsureShimCharacters<internal>(Root:entity):void =
             Anchor := entity{}
             Root.AddEntities(array{Anchor})
             Start := if (Found := GetPlayerStartPosition[]) then Found else Root.GetGlobalTransform().Translation
-            Anchor.SetGlobalTransform((/Verse.org/SpatialMath:)transform{Translation := Start})
+            Anchor.SetGlobalTransform(transform{Translation := Start})
             set Next = ConcatenateMaps(Next, map{P => fort_character{Agent := P, Body := Anchor}})
         if (set ShimCharacters[Session] = Next) {}

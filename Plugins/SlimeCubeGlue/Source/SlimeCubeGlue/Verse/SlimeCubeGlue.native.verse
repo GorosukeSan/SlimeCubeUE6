@@ -22,6 +22,12 @@ SetLightingPreset<native><public>(Name:string)<transacts>:int
 @doc("Side effect. Player's view goes back to their own camera. Returns 1 when done.")
 ClearFixedView<native><public>(Player:player)<transacts>:int
 
+@doc("Side effect. Moves only the picture of Player's own camera: (Forward, Left, Up) in the camera's own axes (cm) and RollDegrees, until the next call. Zeros put it back. Returns 1 when done.")
+SetCameraFeel<native><public>(Player:player, Forward:float, Left:float, Up:float, RollDegrees:float)<transacts>:int
+
+@doc("Side effect. Turns Player's own camera so that it looks along (Forward, Left, Up) (world). From then on the player turns it as usual. Returns 1 when done.")
+SetViewDirection<native><public>(Player:player, Forward:float, Left:float, Up:float)<transacts>:int
+
 @doc("Save data: the ids in a saved list (List = collection or missions) of Player.")
 SaveListGet<native><public>(Player:player, List:string)<transacts>:[]string
 

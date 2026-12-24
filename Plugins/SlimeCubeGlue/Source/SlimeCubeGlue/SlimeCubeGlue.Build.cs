@@ -12,7 +12,7 @@ public class SlimeCubeGlue : ModuleRules
 
 		PublicDependencyModuleNames.AddRange(new[]
 		{
-			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "UMG", "ModelViewViewModel", "FieldNotification", "DeveloperSettings"
+			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "UMG", "ModelViewViewModel", "FieldNotification", "DeveloperSettings", "DaySequence", "MovieScene"
 		});
 		PrivateDependencyModuleNames.AddRange(new[]
 		{

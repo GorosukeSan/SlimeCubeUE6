@@ -3,7 +3,6 @@ using { /Verse.org/Simulation }
 using { /Verse.org/Random }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/UI }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { Library.SceneGraphSystem }
 using { Library.MovementSystem }
 using { Library.WidgetSystem }

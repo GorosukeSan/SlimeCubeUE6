@@ -36,6 +36,9 @@ public:
 	/** The last avatar position the game reported (world space), and whether there is one. */
 	bool GetTarget(FVector& Out) const { Out = Target; return bHasTarget; }
 
+	/** Offsets only the picture, in the camera's own axes (X forward, Y right, Z up; cm) and roll (degrees). Aim and walk direction stay. */
+	void SetFeel(const FVector& Offset, float RollDegrees);
+
 	FVector2D GetMove() const { return Move; }
 	int32 GetJumpPresses() const { return JumpPresses; }
 	bool IsJumpHeld() const { return bJumpHeld; }
@@ -53,8 +56,17 @@ public:
 
 	/** How fast the rig catches up with the avatar (1/s). 0 snaps. */
 	UPROPERTY(EditAnywhere, Category = "Camera") float FollowSpeed = 12.f;
+	/** Distance from the avatar to the camera when nothing is in the way (cm). */
+	UPROPERTY(EditAnywhere, Category = "Camera") float ArmLength = 900.f;
+	/** Radius of the camera when looking for walls between it and the avatar (cm). 0 lets it pass through. */
+	UPROPERTY(EditAnywhere, Category = "Camera") float WallProbeRadius = 12.f;
+	/** How fast the camera moves back out once the wall is gone (1/s). It moves in at once. */
+	UPROPERTY(EditAnywhere, Category = "Camera") float ArmRecoverSpeed = 6.f;
 
 private:
+	/** How far the camera can go back before a wall: ArmLength when nothing is in the way. */
+	float FreeArmLength() const;
+
 	void OnMove(const FInputActionValue& Value);
 	void OnMoveEnd(const FInputActionValue& Value);
 	void OnLook(const FInputActionValue& Value);

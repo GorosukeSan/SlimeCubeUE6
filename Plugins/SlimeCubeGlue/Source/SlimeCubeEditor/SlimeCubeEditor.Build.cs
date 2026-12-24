@@ -9,7 +9,7 @@ public class SlimeCubeEditor : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new[]
 		{
 			"Slate", "SlateCore", "InputCore", "UnrealEd", "ToolMenus", "WorkspaceMenuStructure", "PythonScriptPlugin",
-			"AssetRegistry", "Json", "Entity", "EntityLevel", "EntityPrefabEditor", "TypedElementFramework", "AdvancedPreviewScene", "RenderCore", "EditorViewport", "VerseWorkflowServer"
+			"AssetRegistry", "Json", "Entity", "EntityLevel", "EntityPrefabEditor", "TypedElementFramework", "AdvancedPreviewScene", "RenderCore", "RenderAssets", "RenderCooker", "RenderScene", "EditorViewport", "VerseWorkflowServer"
 		});
 	}
 }

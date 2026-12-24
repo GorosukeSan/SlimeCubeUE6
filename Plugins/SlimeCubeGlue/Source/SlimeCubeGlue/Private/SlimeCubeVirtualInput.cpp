@@ -39,7 +39,7 @@ public:
 		int32 Layer, const FWidgetStyle&, bool) const override
 	{
 		if (!bShown) { return Layer; }
-		const FVector2f Tip = FVector2f(Normalized * Geo.GetLocalSize());
+		const FVector2f Tip = FVector2f(Normalized) * Geo.GetLocalSize();
 		const float S = 1.4f;   // slate units; the viewport's DPI scale is on top
 		auto P = [&](float X, float Y) { return Tip + FVector2f(X, Y) * S; };
 
@@ -51,7 +51,7 @@ public:
 		TArray<SlateIndex> Idx;
 		auto Add = [&](const FVector2f& L)
 		{
-			const FVector2f A = FVector2f(Geo.LocalToAbsolute(FVector2D(L)));
+			const FVector2f A = Geo.LocalToAbsolute(L);
 			Verts.Add(FSlateVertex::Make<ESlateVertexRounding::Disabled>(FSlateRenderTransform(), A, FVector2f(0, 0), Fill));
 			return SlateIndex(Verts.Num() - 1);
 		};
@@ -66,11 +66,11 @@ public:
 		// the badge: a small orange rounded box with "M" at the lower right of the arrow
 		const FVector2f BadgePos = P(11, 15);
 		const FVector2f BadgeSize = FVector2f(13, 13) * S;
-		FSlateDrawElement::MakeBox(Out, Layer + 2, Geo.ToPaintGeometry(FVector2D(BadgeSize), FSlateLayoutTransform(FVector2D(BadgePos))),
+		FSlateDrawElement::MakeBox(Out, Layer + 2, Geo.ToPaintGeometry(BadgeSize, FSlateLayoutTransform(BadgePos)),
 			FCoreStyle::Get().GetBrush("GenericWhiteBox"), ESlateDrawEffect::None, FLinearColor::FromSRGBColor(FColor(255, 120, 40)));
 		FSlateFontInfo Font = FCoreStyle::GetDefaultFontStyle("Bold", 9);
 		FSlateDrawElement::MakeText(Out, Layer + 3,
-			Geo.ToPaintGeometry(FVector2D(BadgeSize), FSlateLayoutTransform(FVector2D(BadgePos + FVector2f(2.4f, -0.5f) * S))),
+			Geo.ToPaintGeometry(BadgeSize, FSlateLayoutTransform(BadgePos + FVector2f(2.4f, -0.5f) * S)),
 			FString(TEXT("M")), Font, ESlateDrawEffect::None, FLinearColor::White);
 		return Layer + 3;
 	}
@@ -97,7 +97,7 @@ public:
 		const FVector2f Size(bBlocking ? 250.f : 190.f, bBlocking ? 58.f : 40.f);
 		const FVector2f Pos(float(Geo.GetLocalSize().X) - Size.X - 24.f, 24.f);
 		const FSlateBrush* White = FCoreStyle::Get().GetBrush("GenericWhiteBox");
-		FSlateDrawElement::MakeBox(Out, Layer, Geo.ToPaintGeometry(FVector2D(Size), FSlateLayoutTransform(FVector2D(Pos))),
+		FSlateDrawElement::MakeBox(Out, Layer, Geo.ToPaintGeometry(Size, FSlateLayoutTransform(Pos)),
 			White, ESlateDrawEffect::None, FLinearColor(0.02f, 0.02f, 0.03f, 0.72f));
 		// the dot blinks once a second
 		const double T = FPlatformTime::Seconds();
@@ -105,15 +105,15 @@ public:
 		const FVector2f Dot(12.f, 12.f);
 		const FVector2f DotPos = Pos + FVector2f(14.f, 14.f);
 		static const FSlateRoundedBoxBrush Round(FLinearColor::White, 6.f);
-		FSlateDrawElement::MakeBox(Out, Layer + 1, Geo.ToPaintGeometry(FVector2D(Dot), FSlateLayoutTransform(FVector2D(DotPos))),
+		FSlateDrawElement::MakeBox(Out, Layer + 1, Geo.ToPaintGeometry(Dot, FSlateLayoutTransform(DotPos)),
 			&Round, ESlateDrawEffect::None, FLinearColor(1.f, 0.12f, 0.1f, Blink));
 		const FSlateFontInfo Big = FCoreStyle::GetDefaultFontStyle("Bold", 13);
-		FSlateDrawElement::MakeText(Out, Layer + 1, Geo.ToPaintGeometry(FVector2D(Size), FSlateLayoutTransform(FVector2D(Pos + FVector2f(34.f, 8.f)))),
+		FSlateDrawElement::MakeText(Out, Layer + 1, Geo.ToPaintGeometry(Size, FSlateLayoutTransform(Pos + FVector2f(34.f, 8.f))),
 			FString(TEXT("MCP\u64cd\u4f5c\u4e2d")), Big, ESlateDrawEffect::None, FLinearColor::White);
 		if (bBlocking)
 		{
 			const FSlateFontInfo Small = FCoreStyle::GetDefaultFontStyle("Regular", 9);
-			FSlateDrawElement::MakeText(Out, Layer + 1, Geo.ToPaintGeometry(FVector2D(Size), FSlateLayoutTransform(FVector2D(Pos + FVector2f(34.f, 33.f)))),
+			FSlateDrawElement::MakeText(Out, Layer + 1, Geo.ToPaintGeometry(Size, FSlateLayoutTransform(Pos + FVector2f(34.f, 33.f))),
 				FString(TEXT("\u30e6\u30fc\u30b6\u30fc\u306e\u5165\u529b\u306f\u7121\u52b9")), Small, ESlateDrawEffect::None, FLinearColor(1.f, 1.f, 1.f, 0.75f));
 		}
 		return Layer + 1;
@@ -277,8 +277,8 @@ bool USlimeCubeVirtualInput::MoveTo(const FVector2D& Normalized)
 	EnsureCursor();
 	const FVector2D Clamped(FMath::Clamp(Normalized.X, 0.0, 1.0), FMath::Clamp(Normalized.Y, 0.0, 1.0));
 	const FGeometry& Geo = ViewportWidget->GetCachedGeometry();
-	const FVector2D Last = Geo.LocalToAbsolute(Cursor * Geo.GetLocalSize());
-	const FVector2D Now = Geo.LocalToAbsolute(Clamped * Geo.GetLocalSize());
+	const FVector2f Last = Geo.LocalToAbsolute(FVector2f(Cursor) * Geo.GetLocalSize());
+	const FVector2f Now = Geo.LocalToAbsolute(FVector2f(Clamped) * Geo.GetLocalSize());
 	Cursor = Clamped;
 	if (CursorWidget.IsValid()) { CursorWidget->Normalized = Cursor; CursorWidget->bShown = true; }
 
@@ -309,7 +309,7 @@ bool USlimeCubeVirtualInput::SendButton(const FKey& Button, bool bDown)
 	TSharedPtr<SWindow> Window = S.FindWidgetWindow(ViewportWidget.ToSharedRef());
 	if (!Window.IsValid()) { return false; }
 	const FGeometry& Geo = ViewportWidget->GetCachedGeometry();
-	const FVector2D At = Geo.LocalToAbsolute(Cursor * Geo.GetLocalSize());
+	const FVector2f At = Geo.LocalToAbsolute(FVector2f(Cursor) * Geo.GetLocalSize());
 	if (bDown) { MouseDown.Add(Button); } else { MouseDown.Remove(Button); }
 	if (CursorWidget.IsValid()) { CursorWidget->bPressed = MouseDown.Num() > 0; CursorWidget->bShown = true; }
 	const int32 User = SlateUserIndex();
@@ -452,7 +452,7 @@ bool USlimeCubeVirtualInput::MouseWheel(float Delta)
 	TSharedPtr<SWindow> Window = S.FindWidgetWindow(ViewportWidget.ToSharedRef());
 	if (!Window.IsValid()) { return false; }
 	const FGeometry& Geo = ViewportWidget->GetCachedGeometry();
-	const FVector2D At = Geo.LocalToAbsolute(Self->Cursor * Geo.GetLocalSize());
+	const FVector2f At = Geo.LocalToAbsolute(FVector2f(Self->Cursor) * Geo.GetLocalSize());
 	const int32 User = SlateUserIndex();
 	const FWidgetPath Path = S.LocateWindowUnderMouse(At, {Window.ToSharedRef()}, false, User);
 	const FPointerEvent Event(User, FSlateApplicationBase::CursorPointerIndex, At, At, Self->MouseDown, EKeys::Invalid, Delta, FModifierKeysState());

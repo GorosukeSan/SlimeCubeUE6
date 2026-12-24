@@ -21,9 +21,13 @@
 #include "FileHelpers.h"
 #include "LevelEntity.h"
 #include "PreviewScene.h"
+#include "RenderCooker/TextureBuildData.h"
 #include "RenderingThread.h"
 #include "SceneGraphUtil.h"
 #include "ShaderCompiler.h"
+#include "ShowFlags/EditorShowFlags.h"
+#include "ShowFlags/LightingShowFlags.h"
+#include "ShowFlags/PostProcessShowFlags.h"
 #include "ImageUtils.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
@@ -73,10 +77,11 @@ namespace SlimeCubeThumbnailPrivate
 		const bool bNew = Texture == nullptr;
 		if (bNew) { Texture = NewObject<UTexture2D>(Package, *AssetName, RF_Public | RF_Standalone | RF_Transactional); }
 		Texture->PreEditChange(nullptr);
-		Texture->Source.Init(W, H, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8*>(Pixels.GetData()));
+		FTextureBuildData& Build = Texture->GetPartial<FTextureBuildData>();
+		Build.Source.Init(W, H, 1, 1, TSF_BGRA8, reinterpret_cast<const uint8*>(Pixels.GetData()));
 		Texture->SRGB = true;
 		Texture->CompressionSettings = TC_Default;
-		Texture->MipGenSettings = TMGS_NoMipmaps;
+		Build.MipGenSettings = TMGS_NoMipmaps;
 		Texture->LODGroup = TEXTUREGROUP_UI;
 		Texture->PostEditChange();
 		Texture->MarkPackageDirty();
@@ -119,10 +124,10 @@ namespace SlimeCubeThumbnailPrivate
 		Capture->OrthoWidth = OrthoWidth;
 		Capture->bCaptureEveryFrame = false;
 		Capture->bCaptureOnMovement = false;
-		Capture->ShowFlags.SetFog(false);
-		Capture->ShowFlags.SetGrid(false);
-		Capture->ShowFlags.SetBloom(false);
-		Capture->ShowFlags.SetMotionBlur(false);
+		Capture->ShowFlags.AsMutable<FLightingShowFlags>().SetFog(false);
+		Capture->ShowFlags.AsMutable<FEditorShowFlags>().SetGrid(false);
+		Capture->ShowFlags.AsMutable<FPostProcessShowFlags>().SetBloom(false);
+		Capture->ShowFlags.AsMutable<FPostProcessShowFlags>().SetMotionBlur(false);
 		Capture->PostProcessSettings.bOverride_AutoExposureMethod = true;
 		Capture->PostProcessSettings.AutoExposureMethod = AEM_Manual;
 		Capture->PostProcessSettings.bOverride_AutoExposureBias = true;
@@ -274,9 +279,9 @@ namespace SlimeCubeThumbnailPrivate
 		Capture->OrthoWidth = OrthoWidth;
 		Capture->bCaptureEveryFrame = false;
 		Capture->bCaptureOnMovement = false;
-		Capture->ShowFlags.SetFog(false);
-		Capture->ShowFlags.SetBloom(false);
-		Capture->ShowFlags.SetMotionBlur(false);
+		Capture->ShowFlags.AsMutable<FLightingShowFlags>().SetFog(false);
+		Capture->ShowFlags.AsMutable<FPostProcessShowFlags>().SetBloom(false);
+		Capture->ShowFlags.AsMutable<FPostProcessShowFlags>().SetMotionBlur(false);
 		Capture->PostProcessSettings.bOverride_AutoExposureMethod = true;
 		Capture->PostProcessSettings.AutoExposureMethod = AEM_Manual;
 		Capture->PostProcessSettings.bOverride_AutoExposureBias = true;

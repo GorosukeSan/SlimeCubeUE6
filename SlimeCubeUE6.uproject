@@ -17,6 +17,8 @@
     { "Name": "MVVMToolset", "Enabled": true },
     { "Name": "InputToolset", "Enabled": true },
     { "Name": "PlayCheck", "Enabled": true },
+    { "Name": "AndroidFileServer", "Enabled": false },
+    { "Name": "DaySequence", "Enabled": true },
     { "Name": "SlimeCubeGlue", "Enabled": true },
     { "Name": "SlimeCube", "Enabled": true }
   ]

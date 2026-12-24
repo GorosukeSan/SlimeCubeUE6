@@ -1,5 +1,5 @@
 {
-  "FileVersion": 3, "Version": 1, "VersionName": "0.1.0", "FriendlyName": "SlimeCube",
+  "FileVersion": 3, "Version": 1, "VersionName": "0.2.0", "FriendlyName": "SlimeCube",
   "Description": "Slime Cube Demo: the game itself, written in Verse on Scene Graph.",
   "Category": "Verse",
   "VersePath": "/SlimeCubeUE6.com/SlimeCube", "VerseScope": "PublicUser",

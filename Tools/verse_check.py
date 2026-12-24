@@ -20,8 +20,9 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Test packages, and packages the public engine tree cannot build
 SKIP_ENGINE = re.compile(r"Test|Benchmark|VerseCLR|VerseCmd|VerseInput|GridSampleGrass|PackedMesh", re.I)
-# The editor's .vproject names the engine as these two digests, which are written for the language server and do not compile
-ENGINE_DIGESTS = ("Verse", "UnrealEngine")
+# The editor's .vproject also lists the engine, as digests written for the language server, which do not compile.
+# The project's own packages (code, native declarations, assets) are the ones with this role
+OWN_ROLE = "Source"
 MAX_LINES = 60
 
 
@@ -60,10 +61,11 @@ def make_vproject(runtime, work):
         project = json.load(f)
     engine = load_engine_packages(runtime)
     engine_names = [p["desc"]["name"] for p in engine]
-    own = [p for p in project["packages"] if p["desc"]["name"] not in ENGINE_DIGESTS]
+    own = [p for p in project["packages"] if p["desc"]["settings"].get("role") == OWN_ROLE]
+    own_names = [p["desc"]["name"] for p in own]
     for package in own:
         settings = package["desc"]["settings"]
-        dependencies = [d for d in settings.get("dependencyPackages", []) if d not in ENGINE_DIGESTS]
+        dependencies = [d for d in settings.get("dependencyPackages", []) if d in own_names]
         settings["dependencyPackages"] = dependencies + engine_names
     for package in engine + own:
         settings = package["desc"]["settings"]

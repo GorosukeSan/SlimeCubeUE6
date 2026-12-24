@@ -3,7 +3,6 @@ using { /Verse.org/Simulation }
 using { /Verse.org/Colors }
 using { /Verse.org/Random }
 using { /UnrealEngine.com/Temporary/UI }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { SceneGraphSystem }
 using { WidgetSystem }
 using { WidgetSystem.TooltipKit }

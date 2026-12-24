@@ -2,7 +2,6 @@ using { /Verse.org/Simulation }
 using { /Verse.org/Assets }
 using { /Verse.org/Colors }
 using { /UnrealEngine.com/Temporary/UI }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { WidgetSystem }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim/UI }
 

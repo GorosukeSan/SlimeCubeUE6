@@ -1,6 +1,7 @@
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
-using { /UnrealEngine.com/Temporary/SpatialMath }
+using { /UnrealEngine.com/Temporary/UI }
+using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim/UI }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim }
 using { /Verse.org/Assets }
 
@@ -13,7 +14,7 @@ using { /Verse.org/Assets }
 #   - MakeScreenProjectionInView / MakeScreenProjectionAlong: built from a camera position, direction and horizontal field of view decided in code (no Player needed). Aspect ratio defaults to 16:9
 #     For a camera you placed yourself (results stage, overview camera, etc.) these do not lag even right after switching or moving it
 #   When projecting many points in one frame, build the widget_screen_projection once and reuse it (GetScreenProjection takes 4 rays)
-#   The result is a vector2 (/UnrealEngine.com/Temporary/SpatialMath; X horizontal, Y vertical, same as CardKit's widget_screen_rect.LocalOf). Off screen gives values outside 0-1 (ClampScreenRatio pulls them inside)
+#   The result is a vector2 (/UnrealEngine.com/Temporary/UI; X horizontal, Y vertical, same as CardKit's widget_screen_rect.LocalOf). Off screen gives values outside 0-1 (ClampScreenRatio pulls them inside)
 #   This file uses both SpatialMath modules, so vector3 and transform are written with (/Verse.org/SpatialMath:) (vector2 exists only in Temporary)
 #   ⚠ Unverified (UEFN v43.00): whether the Origin of DeprojectViewportToWorld is the same camera eye position for all 4 rays. Whether perspective_camera_component.FieldOfView is the horizontal field of view
 
@@ -30,11 +31,11 @@ widget_screen_projection<public> := struct<computes>:
     TanV<public>:float = 0.5625
 
 # Screen ratio where world position WorldPosition lands with Projection's camera. Fails if behind or exactly beside the camera
-(Projection:widget_screen_projection).ProjectToScreenRatio<public>(WorldPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+(Projection:widget_screen_projection).ProjectToScreenRatio<public>(WorldPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     WorldToScreenFromBasis[Projection.Origin, Projection.Forward, Projection.Right, Projection.Up, Projection.TanH, Projection.TanV, WorldPosition]
 
 # Screen ratio where a point in direction Direction from Projection's camera eye lands (the direction of a Virtual Pointer ray, etc.). Fails for a direction behind or exactly beside
-(Projection:widget_screen_projection).ProjectDirectionToScreenRatio<public>(Direction:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+(Projection:widget_screen_projection).ProjectDirectionToScreenRatio<public>(Direction:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     WorldToScreenFromBasis[Projection.Origin, Projection.Forward, Projection.Right, Projection.Up, Projection.TanH, Projection.TanV, Projection.Origin + Direction]
 
 # Width in viewport coordinates used for the derivation (spacing of the 4 rays). The math holds even when pointing off screen
@@ -93,32 +94,32 @@ MakeScreenProjectionAlong<public>(Origin:(/Verse.org/SpatialMath:)vector3, Forwa
 
 # Screen ratio (top-left 0,0 to bottom-right 1,1) where world position WorldPosition lands with Player's current camera. Fails if behind or exactly beside the camera, or if the camera directions cannot be derived
 #   When projecting many points, call GetScreenProjection once and reuse it
-(Player:player).ProjectToScreenRatio<public>(WorldPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+(Player:player).ProjectToScreenRatio<public>(WorldPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     Player.GetScreenProjection[].ProjectToScreenRatio[WorldPosition]
 
 # Convert Player's viewport coordinate ViewportPosition (the Virtual Pointer's PointerSelect value) to a screen ratio. Derived from the current camera's rays, so field of view and aspect ratio are not hard-coded
 #   (PointerToScreenRatio assumes the Fortnite character's view direction and field of view. Use this one for a camera you placed yourself)
-(Player:player).ViewportToScreenRatio<public>(ViewportPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+(Player:player).ViewportToScreenRatio<public>(ViewportPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     Projection := Player.GetScreenProjection[]
     Ray := Player.DeprojectViewportToWorld(ViewportPosition)
     Projection.ProjectDirectionToScreenRatio[Ray.Direction]
 
 # Screen ratio where WorldPosition lands with a camera at position / rotation View (horizontal field of view FieldOfViewDegrees degrees, screen width / height AspectRatio). Fails if behind or exactly beside the camera
-ProjectToScreenRatioInView<public>(View:(/Verse.org/SpatialMath:)transform, FieldOfViewDegrees:float, WorldPosition:(/Verse.org/SpatialMath:)vector3, ?AspectRatio:float = 16.0 / 9.0)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+ProjectToScreenRatioInView<public>(View:(/Verse.org/SpatialMath:)transform, FieldOfViewDegrees:float, WorldPosition:(/Verse.org/SpatialMath:)vector3, ?AspectRatio:float = 16.0 / 9.0)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     AspectRatio > 0.0001
     MakeScreenProjectionInView(View, FieldOfViewDegrees, ?AspectRatio := AspectRatio).ProjectToScreenRatio[WorldPosition]
 
 # Screen ratio where WorldPosition lands with a camera at position Origin looking along Forward (no roll). Fails when looking straight up or down, or if behind or exactly beside the camera
-ProjectToScreenRatioAlong<public>(Origin:(/Verse.org/SpatialMath:)vector3, Forward:(/Verse.org/SpatialMath:)vector3, FieldOfViewDegrees:float, WorldPosition:(/Verse.org/SpatialMath:)vector3, ?AspectRatio:float = 16.0 / 9.0)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+ProjectToScreenRatioAlong<public>(Origin:(/Verse.org/SpatialMath:)vector3, Forward:(/Verse.org/SpatialMath:)vector3, FieldOfViewDegrees:float, WorldPosition:(/Verse.org/SpatialMath:)vector3, ?AspectRatio:float = 16.0 / 9.0)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     MakeScreenProjectionAlong[Origin, Forward, FieldOfViewDegrees, ?AspectRatio := AspectRatio].ProjectToScreenRatio[WorldPosition]
 
 # Pull screen ratio Ratio inside the screen (at least Margin from the edge). Margin is 0.0-0.5
-ClampScreenRatio<public>(Ratio:(/UnrealEngine.com/Temporary/SpatialMath:)vector2, ?Margin:float = 0.0)<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+ClampScreenRatio<public>(Ratio:(/UnrealEngine.com/Temporary/UI:)vector2, ?Margin:float = 0.0)<transacts>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     Edge := Clamp(Margin, 0.0, 0.5)
-    (/UnrealEngine.com/Temporary/SpatialMath:)vector2{X := Clamp(Ratio.X, Edge, 1.0 - Edge), Y := Clamp(Ratio.Y, Edge, 1.0 - Edge)}
+    (/UnrealEngine.com/Temporary/UI:)vector2{X := Clamp(Ratio.X, Edge, 1.0 - Edge), Y := Clamp(Ratio.Y, Edge, 1.0 - Edge)}
 
 # Screen ratio of WorldPosition from the camera eye Origin, forward Forward, right Right, up Up (all unit length) and the extent to the screen edge TanH / TanV
-WorldToScreenFromBasis<internal>(Origin:(/Verse.org/SpatialMath:)vector3, Forward:(/Verse.org/SpatialMath:)vector3, Right:(/Verse.org/SpatialMath:)vector3, Up:(/Verse.org/SpatialMath:)vector3, TanH:float, TanV:float, WorldPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 =
+WorldToScreenFromBasis<internal>(Origin:(/Verse.org/SpatialMath:)vector3, Forward:(/Verse.org/SpatialMath:)vector3, Right:(/Verse.org/SpatialMath:)vector3, Up:(/Verse.org/SpatialMath:)vector3, TanH:float, TanV:float, WorldPosition:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/UnrealEngine.com/Temporary/UI:)vector2 =
     TanH > 0.0001
     TanV > 0.0001
     Offset := WorldPosition - Origin
@@ -126,7 +127,7 @@ WorldToScreenFromBasis<internal>(Origin:(/Verse.org/SpatialMath:)vector3, Forwar
     Depth > 0.01
     X := DotProduct(Offset, Right) / Depth / TanH
     Y := DotProduct(Offset, Up) / Depth / TanV
-    (/UnrealEngine.com/Temporary/SpatialMath:)vector2{X := 0.5 + 0.5 * X, Y := 0.5 - 0.5 * Y}
+    (/UnrealEngine.com/Temporary/UI:)vector2{X := 0.5 + 0.5 * X, Y := 0.5 - 0.5 * Y}
 
 # Make V unit length. Fails if the length is nearly 0
 WorldToScreenUnit<internal>(V:(/Verse.org/SpatialMath:)vector3)<decides><reads>:(/Verse.org/SpatialMath:)vector3 =

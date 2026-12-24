@@ -154,22 +154,16 @@ async def _take_shot(name: str) -> str:
     folder = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()), "Shots")
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, name + ".png").replace("\\", "/")
-    if os.path.exists(path):
-        os.remove(path)
-    # "shot showui" keeps the UMG screens in the picture (HighResShot leaves them out); it writes
-    # under Saved/Screenshots, so take the newest file from there
-    shot_dir = unreal.Paths.convert_relative_path_to_full(unreal.Paths.screen_shot_dir())
-    before = time.time()
-    unreal.SystemLibrary.execute_console_command(_game_world(), "shot showui")
-    for _ in range(30):
-        await asyncio.sleep(0.2)
-        new = [os.path.join(r, f) for r, _d, fs in os.walk(shot_dir) for f in fs
-               if f.endswith(".png") and os.path.getmtime(os.path.join(r, f)) >= before - 0.5]
-        if new:
-            await asyncio.sleep(0.3)
-            shutil.copyfile(max(new, key=os.path.getmtime), path)
-            return path
-    return ""
+    # PlayCheck reads the player's own window, so the level editor's viewport can never be taken instead
+    result = _value(await execute_tool(PC_CAPTURE, "Screenshot", {"tag": name, "bShowUI": True}))
+    made = (result or {}).get("screenshots") or []
+    if not made:
+        return ""
+    source = made[0]["pngPath"]
+    if not os.path.isabs(source):
+        source = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), source)
+    shutil.copyfile(source, path)
+    return path
 
 
 @unreal.uclass()

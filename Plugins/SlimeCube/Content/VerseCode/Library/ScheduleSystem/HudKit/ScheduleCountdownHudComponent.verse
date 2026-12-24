@@ -1,7 +1,6 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/UI }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { ActivationSystem }
 using { WidgetSystem }
 using { WidgetSystem.TooltipKit }

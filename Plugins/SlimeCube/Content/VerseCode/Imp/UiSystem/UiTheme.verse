@@ -5,7 +5,6 @@ using { Library.WidgetSystem.MarkerKit }
 using { Library.PickupSystem.HudKit }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { Library.PlayerSystem }
 using { Library.WidgetSystem.CardKit }
 using { CoreSystem }

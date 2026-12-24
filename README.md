@@ -10,8 +10,8 @@ Unofficial. This project is not affiliated with or endorsed by Epic Games. It co
 Work in progress on a development branch of the engine: expect to fix things when the engine changes.
 
 - The lobby menu, the courses, items, missions, results and save data run in Play In Editor.
-- Last built and played with engine commit `ea66ea1` (2026-11-10). Newer engine commits have not been built with this project yet.
-- The Verse code was reorganized after that. It passes the type check (`Tools/verse_check.py`) but has not been played since.
+- Last built and played with engine commit `3e469b1` (2026-12-18), on Windows, one player. It does not build with engine versions from before late November 2026 (Slate, show flags and texture source data changed).
+- Tag, the gravity zones, the three times of day and the way from the menu through a course to the result and back were played in Play In Editor. Playing every course from start to finish by hand has not been done with this version.
 
 ## Layout
 
@@ -47,7 +47,8 @@ $env:UE_ROOT = 'C:\UE\main'; .\Tools\Launch-Editor.ps1
 
 - **Input**: the public tree cannot build the `VerseInput` plugin (it needs `EntityActor`, which is not public), so C++ reads Enhanced Input and `UE6Shim` raises the same events UEFN's `/Verse.org/Input` does.
 - **UI**: the shared code builds UEFN's widget trees. `UE6Shim/UI` keeps them in Verse and sends each changed screen to C++, which draws it with UMG.
-- **Camera**: `ue6_boot_component` follows the player's body. Result screens and gravity zones ask C++ for a fixed view.
+- **Camera**: `ue6_boot_component` follows the player's body. Result screens and gravity zones ask C++ for a fixed view. Dashes, landings and fast movement shake, pull or lower the picture only, never the aim (`avatar_camera_feel_component`).
+- **Time of day**: played by the engine's Day Sequence plugin. Dusk and dark are Day Sequence modifiers whose sequences are built at run time, and their weights blend from one look to the other. The level keeps its own lights.
 - **Save data**: a `USaveGame` per local player (`Saved/SaveGames`), with the same functions as the UEFN edition.
 - **Assets**: copied from the UEFN edition as they are. `[CoreRedirects]` in `Config/DefaultEngine.ini` maps their content mount to `/SlimeCube/`.
 - **Left out**: the Library parts that depend on Fortnite devices or characters.

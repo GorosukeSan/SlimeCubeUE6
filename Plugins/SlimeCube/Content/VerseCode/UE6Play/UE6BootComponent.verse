@@ -49,6 +49,8 @@ ue6_boot_component<public> := class<final_super>(component):
 
     # Debug commands from tools (SlimeCubeVirtualInput.SendDebugCommand), for checks that would otherwise need a whole
     # course played: "goal" puts every playing player onto the crystal of their map, "start" back on its start,
+    # "look <preset>" shows that time of day wherever they are ("look auto" gives it back to the maps),
+    # "launch" throws them straight up and "dash" makes them dash (both to see the camera react),
     # "play <MapId>" starts that map for every player in the lobby (a locked map is unlocked by a 999 s record of the map it requires)
     RunDebugCommand<private>(Command:string):void =
         Print("SC|boot|debug {Command}")
@@ -70,6 +72,10 @@ ue6_boot_component<public> := class<final_super>(component):
             if (World := Entity.GetSimulationEntity[]):
                 for (Lighting : World.FindDescendantComponents(lighting_component)):
                     Print("SC|boot|lighting {Lighting.GetPresetName()}")
+        if (Command.Length > 5, Command.Slice[0, 5] = "look ", Name := Command.Slice[5]):
+            if (World := Entity.GetSimulationEntity[]):
+                for (Lighting : World.FindDescendantComponents(lighting_component)):
+                    Lighting.SetPresetOverride(if (Name = "auto") then "" else Name)
         if (Command = "gravity"):
             GoToGravityZone()
         if (Command = "cross"):
@@ -81,6 +87,14 @@ ue6_boot_component<public> := class<final_super>(component):
                     for (Crystal : Map.Entity.FindDescendantComponents(course_crystal_component)):
                         Motor.TeleportTo(Crystal.Entity.GetGlobalTransform().Translation)
                         Motor.SetVelocity(vector3{})
+                else if (Command = "launch"):
+                    Motor.SetVelocity(vector3{Up := 1600.0})
+                else if (Command = "dash", Dash := Motor.Entity.GetComponent[character_dash_component]):
+                    # The dash normally needs an item
+                    Grant := Motor.AddModifier(character_modifier{GrantsDash := true})
+                    Done := Dash.Dash()
+                    Grant.Cancel()
+                    Print("SC|boot|dash {if (Done?) then "done" else "refused"}")
                 else if (Command = "start"):
                     for (Start : Map.Entity.FindDescendantComponents(course_start_component)):
                         Motor.TeleportTo(Start.GetSpawnPosition())

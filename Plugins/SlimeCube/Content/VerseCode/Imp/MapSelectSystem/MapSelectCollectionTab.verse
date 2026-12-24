@@ -2,7 +2,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/Colors }
 using { /UnrealEngine.com/Temporary/UI }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { Library.SceneGraphSystem }
 using { Library.WidgetSystem }
 using { Library.WidgetSystem.CardKit }

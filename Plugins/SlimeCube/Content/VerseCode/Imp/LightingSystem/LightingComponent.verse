@@ -16,10 +16,8 @@ lighting_rule<public> := enum:
     Darkest
 
 # UE6 edition: the time of day is switched by the C++ glue (SetLightingPreset blends the level's sun, sky light, grade and stars),
-#   in place of the UEFN edition's channel devices wired to Day Sequence devices. Everything else is the same as UEFN.
+#   in place of the UEFN edition's Day Sequence Device. Everything else is the same as UEFN.
 # What it does: switches the time of day (preset). When the preset changes, tells the level's lighting (SetLightingPreset)
-#   The level's Day Sequence Device cannot be driven from Verse (as of v43.00), so the channel_device's "on received"
-#   is wired through editor events to FadeIn / FadeOut of the Day Sequence Devices (placed and wired in the level)
 #   Choosing the preset: every PollSeconds, decide the preset each player needs and pick one by Rule
 #     Per player: course_map_component.LightingPreset of the map they are in (CourseSystem's FindCourseMapOf; from joining the map's group until leaving).
 #       If they are in no map (lobby, result) or the map's value is empty: LightingDefaultPresetName (day)
@@ -31,7 +29,6 @@ lighting_rule<public> := enum:
 # Tags: lighting_tag on this entity
 # From outside: GetPresetName / SetPresetOverride
 # Requires / notes: the level's lights (sun, sky light, the art grade, the star sphere) are the day look; dusk and dark are derived from them
-#   The Day Sequence look (time of day, sky light, stars, etc.) is decided in the editor (the values that come with the level are provisional)
 lighting_component<public> := class<final_super>(component):
 
     # Interval for re-checking player locations (seconds). Default 0.25

@@ -1,7 +1,6 @@
 using { /Verse.org/Simulation }
 using { /Verse.org/Colors }
 using { /UnrealEngine.com/Temporary/UI }
-using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /Verse.org/SpatialMath }
 using { WidgetSystem }
 using { WidgetSystem.PointerKit }

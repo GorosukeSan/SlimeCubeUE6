@@ -17,6 +17,7 @@
 #include "SceneManagement.h"
 #include "SceneView.h"
 #include "SEditorViewport.h"
+#include "ShowFlags/EditorShowFlags.h"
 #include "UnrealClient.h"
 #include "Framework/Application/SlateApplication.h"
 
@@ -81,7 +82,7 @@ public:
 		SetRealtime(true);
 		SetViewLocation(FVector(-900, -1100, 1300));
 		SetViewRotation(FRotator(-40, 40, 0));
-		EngineShowFlags.SetGrid(false);
+		EngineShowFlags.AsMutable<FEditorShowFlags>().SetGrid(false);
 	}
 
 	virtual void Draw(const FSceneView* View, FPrimitiveDrawInterface* PDI) override
@@ -466,10 +467,10 @@ private:
 	/** Mouse position in the viewport's pixels (the widget may be scaled by DPI). */
 	FIntPoint ToViewport(const FGeometry& G, const FPointerEvent& E) const
 	{
-		const FVector2D Local = G.AbsoluteToLocal(E.GetScreenSpacePosition());
-		const FVector2D Size = G.GetLocalSize();
+		const FVector2f Local = G.AbsoluteToLocal(E.GetScreenSpacePosition());
+		const FVector2f Size = G.GetLocalSize();
 		const FIntPoint VP = Client && Client->Viewport ? Client->Viewport->GetSizeXY() : FIntPoint(int32(Size.X), int32(Size.Y));
-		return FIntPoint(int32(Local.X * VP.X / FMath::Max(1.0, Size.X)), int32(Local.Y * VP.Y / FMath::Max(1.0, Size.Y)));
+		return FIntPoint(int32(Local.X * VP.X / FMath::Max(1.f, Size.X)), int32(Local.Y * VP.Y / FMath::Max(1.f, Size.Y)));
 	}
 
 	TSharedPtr<FAdvancedPreviewScene> Scene;

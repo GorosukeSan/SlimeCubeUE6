@@ -60,15 +60,15 @@ public:
 	                      int32 Layer, const FWidgetStyle& Style, bool bParentEnabled) const override
 	{
 		const FSlateBrush* White = FAppStyle::GetBrush("WhiteBrush");
-		const FVector2D Size = G.GetLocalSize();
+		const FVector2f Size = G.GetLocalSize();
 		FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(), White, ESlateDrawEffect::None, FLinearColor(0.07f, 0.07f, 0.09f));
 		const int32 X0 = FMath::FloorToInt(-Pan.X / CellPx) - 1, Y0 = FMath::FloorToInt(-Pan.Y / CellPx) - 1;
 		const int32 X1 = X0 + int32(Size.X / CellPx) + 3, Y1 = Y0 + int32(Size.Y / CellPx) + 3;
 		// cells
 		auto DrawCell = [&](const FIntPoint& C, const FLinearColor& Col, int32 L)
 		{
-			const FVector2D P = Pan + FVector2D(C.X, C.Y) * CellPx;
-			FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(FVector2f(CellPx - 1, CellPx - 1), FSlateLayoutTransform(FVector2f(P + FVector2D(0.5, 0.5)))),
+			const FVector2f P = Pan + FVector2f(C.X, C.Y) * CellPx;
+			FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(FVector2f(CellPx - 1, CellPx - 1), FSlateLayoutTransform(P + FVector2f(0.5f, 0.5f))),
 			                           White, ESlateDrawEffect::None, Col);
 		};
 		for (const auto& Pair : Cells)
@@ -93,8 +93,8 @@ public:
 		// hovered cell
 		if (Hover.IsSet())
 		{
-			const FVector2D P = Pan + FVector2D(Hover->X, Hover->Y) * CellPx;
-			FSlateDrawElement::MakeBox(Out, Layer + 3, G.ToPaintGeometry(FVector2f(CellPx, CellPx), FSlateLayoutTransform(FVector2f(P))),
+			const FVector2f P = Pan + FVector2f(Hover->X, Hover->Y) * CellPx;
+			FSlateDrawElement::MakeBox(Out, Layer + 3, G.ToPaintGeometry(FVector2f(CellPx, CellPx), FSlateLayoutTransform(P)),
 			                           FAppStyle::GetBrush("Border"), ESlateDrawEffect::None, KindColor(BrushKind.Get()));
 			const FString Label = FString::Printf(TEXT("x %d  y %d"), Hover->X, Hover->Y);
 			FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(FVector2f(200, 20), FSlateLayoutTransform(FVector2f(6, 4))),
@@ -146,7 +146,7 @@ public:
 
 	virtual FReply OnMouseWheel(const FGeometry& G, const FPointerEvent& E) override
 	{
-		const FVector2D Local = G.AbsoluteToLocal(E.GetScreenSpacePosition());
+		const FVector2f Local = G.AbsoluteToLocal(E.GetScreenSpacePosition());
 		const float Old = CellPx;
 		CellPx = FMath::Clamp(CellPx * (E.GetWheelDelta() > 0 ? 1.2f : 1.f / 1.2f), 6.f, 64.f);
 		Pan = Local - (Local - Pan) * (CellPx / Old);
@@ -163,13 +163,13 @@ private:
 	TMap<FIntPoint, FString> Cells, Painted;
 	TSet<FIntPoint> Erased;
 	TOptional<FIntPoint> Hover;
-	FVector2D Pan = FVector2D(40, 40);
+	FVector2f Pan = FVector2f(40, 40);
 	float CellPx = 18.f;
 	bool bStroking = false, bErasing = false, bPanning = false;
 
 	FIntPoint CellAt(const FGeometry& G, const FPointerEvent& E) const
 	{
-		const FVector2D L = (G.AbsoluteToLocal(E.GetScreenSpacePosition()) - Pan) / CellPx;
+		const FVector2f L = (G.AbsoluteToLocal(E.GetScreenSpacePosition()) - Pan) / CellPx;
 		return FIntPoint(FMath::FloorToInt(L.X), FMath::FloorToInt(L.Y));
 	}
 

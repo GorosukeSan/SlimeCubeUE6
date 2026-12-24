@@ -22,7 +22,7 @@ ASlimeCubeCameraPawn::ASlimeCubeCameraPawn()
 	RootComponent = Root;
 	Arm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Arm"));
 	Arm->SetupAttachment(Root);
-	Arm->TargetArmLength = 900.f;
+	Arm->TargetArmLength = ArmLength;
 	Arm->bUsePawnControlRotation = true;
 	Arm->bDoCollisionTest = false;
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
@@ -84,6 +84,27 @@ void ASlimeCubeCameraPawn::Tick(float DeltaSeconds)
 	const FVector Now = GetActorLocation();
 	const float Alpha = FollowSpeed <= 0.f ? 1.f : FMath::Clamp(FollowSpeed * DeltaSeconds, 0.f, 1.f);
 	SetActorLocation(FMath::Lerp(Now, Target, Alpha));
+
+	const float Free = FreeArmLength();
+	Arm->TargetArmLength = Free < Arm->TargetArmLength ? Free : FMath::FInterpTo(Arm->TargetArmLength, Free, DeltaSeconds, ArmRecoverSpeed);
+}
+
+float ASlimeCubeCameraPawn::FreeArmLength() const
+{
+	if (WallProbeRadius <= 0.f) { return ArmLength; }
+	// Not the spring arm's own test: it starts inside the avatar's body (an entity, not this pawn), which would always stop it
+	const FVector From = GetActorLocation();
+	const FVector To = From - GetControlRotation().Vector() * ArmLength;
+	TArray<FHitResult> Hits;
+	GetWorld()->SweepMultiByChannel(Hits, From, To, FQuat::Identity, ECC_Camera, FCollisionShape::MakeSphere(WallProbeRadius),
+		FCollisionQueryParams(SCENE_QUERY_STAT(SlimeCubeCamera), false, this));
+	float Free = ArmLength;
+	for (const FHitResult& Hit : Hits)
+	{
+		// Hit.GetComponent() is empty for a block (an entity), so only the hit itself is looked at
+		if (Hit.bBlockingHit && !Hit.bStartPenetrating) { Free = FMath::Min(Free, Hit.Distance); }
+	}
+	return Free;
 }
 
 void ASlimeCubeCameraPawn::SetTarget(const FVector& InTarget)
@@ -99,6 +120,15 @@ void ASlimeCubeCameraPawn::SetTarget(const FVector& InTarget)
 	}
 	bHasTarget = true;
 	Target = InTarget;
+}
+
+void ASlimeCubeCameraPawn::SetFeel(const FVector& Offset, float RollDegrees)
+{
+	Camera->ClearAdditiveOffset();
+	if (!Offset.IsNearlyZero() || !FMath::IsNearlyZero(RollDegrees))
+	{
+		Camera->AddAdditiveOffset(FTransform(FRotator(0.f, 0.f, RollDegrees), Offset), 0.f);
+	}
 }
 
 void ASlimeCubeCameraPawn::OnMove(const FInputActionValue& Value) { Move = Value.Get<FVector2D>(); }
