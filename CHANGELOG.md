@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.4.0
+- Only Systems sit directly under `Impl`, as in the UEFN edition v0.5.0. The wiring between packages is in the `WireKit` of the System its components are named after.
+
 ## v0.3.1
 - The end of a Tag match could send a player back to the lobby who had already left and begun another run.
 
