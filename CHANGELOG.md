@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.3.1
+- The end of a Tag match could send a player back to the lobby who had already left and begun another run.
+
 ## v0.3.0
 - The Verse code is in three layers, as in the UEFN edition v0.3.0: `Library`, `Package` and `Impl`. Prefabs and levels use the classes in their new places.
 - The level editor's panel and its Python are split into one file per job.
