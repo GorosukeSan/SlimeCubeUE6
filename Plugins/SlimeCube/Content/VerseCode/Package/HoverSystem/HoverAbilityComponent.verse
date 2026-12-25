@@ -11,9 +11,7 @@ using { Library.PlayerSystem }
 using { Package.HoverSystem.TooltipKit }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim/FortniteInput }
-
-# Tag attached to a hovering person (agent). hover_ability_component attaches and removes it (other Systems check with Agent.HasPlayerTag[hovering_tag])
-hovering_tag<public> := class(player_state_tag):
+using { Package.HoverSystem.TagKit }
 
 # Direction: up from the hover_ability_component's entity (SendUp). Sent when hovering starts and stops
 # Receivers: ancestors (for an item, up to the owning player). Effects and HUD. Not consumed

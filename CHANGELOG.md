@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.5.0
+- Tags that extend a tag of another System are in the `TagKit` of their own System, as in the UEFN edition v0.6.0.
+
 ## v0.4.0
 - Only Systems sit directly under `Impl`, as in the UEFN edition v0.5.0. The wiring between packages is in the `WireKit` of the System its components are named after.
 

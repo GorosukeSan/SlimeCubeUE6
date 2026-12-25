@@ -10,6 +10,7 @@ using { Package.LoadoutSystem }
 using { Package.CharacterSystem }
 using { Impl.CoreSystem }
 using { Impl.CourseSystem }
+using { Impl.CoreSystem.TagKit }
 
 # UE6 only. A small game root that plays one map of the UEFN edition with the UEFN edition's own prefabs, while the
 # UEFN game flow (lobby, map select, HUD, results: flow_game_component and the UI behind it) is not ported yet.

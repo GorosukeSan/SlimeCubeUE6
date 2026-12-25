@@ -11,6 +11,7 @@ using { UiSystem }
 using { FlowSystem.TooltipKit }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim }
 using { /SlimeCubeUE6.com/SlimeCube/VerseCode/UE6Shim/FortniteInput/Character }
+using { CoreSystem.TagKit }
 
 # What the use button does right now
 flow_item_action<public> := enum:

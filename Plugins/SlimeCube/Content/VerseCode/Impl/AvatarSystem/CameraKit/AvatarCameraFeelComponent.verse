@@ -8,6 +8,7 @@ using { Package.CharacterSystem }
 using { AvatarSystem }
 using { AvatarSystem.TooltipKit }
 using { CoreSystem }
+using { CoreSystem.TagKit }
 
 # What it does: lets the owner's camera react to the body's movement
 #   Dash: trembles, and falls back for a moment. Wall kick: trembles a little. Landing: sinks by the landing speed. Very fast (a swing, a wind): falls back
